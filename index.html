@@ -8,6 +8,7 @@
     <meta name="description" content="My Tasks — список задач, который помогает организовать свой день шаг за шагом.">
     <title>Мои задачи — My Tasks</title>
     <link rel="stylesheet" href="./styles.css">
+    <script src="./app.js" defer></script>
   </head>
   <body>
     <svg class="svg-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -45,12 +46,12 @@
         <section class="progress-card card" aria-labelledby="progress-title">
           <div class="progress-card__heading">
             <h2 id="progress-title">Твой прогресс</h2>
-            <span class="progress-card__percent">25<span>%</span></span>
+            <span class="progress-card__percent"><span id="progress-percent">0</span><span>%</span></span>
           </div>
-          <progress class="progress-bar" value="1" max="4" aria-label="Выполнено 25% задач">25%</progress>
+          <progress class="progress-bar" value="0" max="100" aria-label="Прогресс выполнения задач" aria-valuetext="Выполнено 0 из 0 задач, 0%">0%</progress>
           <div class="progress-card__footer">
-            <p><strong>1 из 4</strong> задач выполнено</p>
-            <span class="progress-card__encouragement"><svg class="icon" aria-hidden="true"><use href="#icon-spark"/></svg> Отличное начало!</span>
+            <p id="progress-summary">Выполнено задач: <strong>0 из 0</strong></p>
+            <span class="progress-card__encouragement"><svg class="icon" aria-hidden="true"><use href="#icon-spark"/></svg> <span id="progress-message">Начни с одной задачи!</span></span>
           </div>
         </section>
 
@@ -59,78 +60,44 @@
           <form class="task-form" aria-label="Новая задача">
             <label class="visually-hidden" for="new-task">Текст новой задачи</label>
             <input id="new-task" class="task-input" name="task" type="text" placeholder="Что нужно сделать?" autocomplete="off">
-            <button class="button button--primary" type="button"><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg><span>Добавить</span></button>
+            <button class="button button--primary" type="submit"><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg><span>Добавить</span></button>
           </form>
 
           <div class="task-board card">
             <div class="task-board__toolbar">
               <div class="filters" role="group" aria-label="Фильтры задач">
-                <button class="filter is-active" type="button" aria-pressed="true">Все <span class="filter__count">4</span></button>
-                <button class="filter" type="button" aria-pressed="false">Активные</button>
-                <button class="filter" type="button" aria-pressed="false">Готовые</button>
+                <button class="filter is-active" type="button" disabled title="Фильтры будут доступны на следующем этапе" aria-pressed="true">Все <span class="filter__count">0</span></button>
+                <button class="filter" type="button" disabled title="Фильтры будут доступны на следующем этапе" aria-pressed="false">Активные</button>
+                <button class="filter" type="button" disabled title="Фильтры будут доступны на следующем этапе" aria-pressed="false">Готовые</button>
               </div>
-              <span class="task-board__total">4 задачи</span>
+              <span class="task-board__total">0 задач</span>
             </div>
 
-            <!-- Временные примеры: позднее список и статистика будут формироваться из данных. -->
-            <ul class="task-list">
-              <li class="task">
-                <label class="task__label">
-                  <input class="task__checkbox" type="checkbox" name="demo-task-1">
-                  <span class="task__checkmark" aria-hidden="true"><svg class="icon"><use href="#icon-check"/></svg></span>
-                  <span class="task__text">Составить план на неделю</span>
-                </label>
-                <div class="task__actions">
-                  <button class="icon-button" type="button" aria-label="Редактировать задачу «Составить план на неделю»"><svg class="icon" aria-hidden="true"><use href="#icon-edit"/></svg></button>
-                  <button class="icon-button icon-button--danger" type="button" aria-label="Удалить задачу «Составить план на неделю»"><svg class="icon" aria-hidden="true"><use href="#icon-trash"/></svg></button>
-                </div>
-              </li>
-              <li class="task">
-                <label class="task__label">
-                  <input class="task__checkbox" type="checkbox" name="demo-task-2" checked>
-                  <span class="task__checkmark" aria-hidden="true"><svg class="icon"><use href="#icon-check"/></svg></span>
-                  <span class="task__text">Сделать первый шаг к новой цели</span>
-                </label>
-                <div class="task__actions">
-                  <button class="icon-button" type="button" aria-label="Редактировать задачу «Сделать первый шаг к новой цели»"><svg class="icon" aria-hidden="true"><use href="#icon-edit"/></svg></button>
-                  <button class="icon-button icon-button--danger" type="button" aria-label="Удалить задачу «Сделать первый шаг к новой цели»"><svg class="icon" aria-hidden="true"><use href="#icon-trash"/></svg></button>
-                </div>
-              </li>
-              <li class="task">
-                <label class="task__label">
-                  <input class="task__checkbox" type="checkbox" name="demo-task-3">
-                  <span class="task__checkmark" aria-hidden="true"><svg class="icon"><use href="#icon-check"/></svg></span>
-                  <span class="task__text">Прочитать 20 страниц книги</span>
-                </label>
-                <div class="task__actions">
-                  <button class="icon-button" type="button" aria-label="Редактировать задачу «Прочитать 20 страниц книги»"><svg class="icon" aria-hidden="true"><use href="#icon-edit"/></svg></button>
-                  <button class="icon-button icon-button--danger" type="button" aria-label="Удалить задачу «Прочитать 20 страниц книги»"><svg class="icon" aria-hidden="true"><use href="#icon-trash"/></svg></button>
-                </div>
-              </li>
-              <li class="task">
-                <label class="task__label">
-                  <input class="task__checkbox" type="checkbox" name="demo-task-4">
-                  <span class="task__checkmark" aria-hidden="true"><svg class="icon"><use href="#icon-check"/></svg></span>
-                  <span class="task__text">Выделить время на прогулку и отдохнуть от повседневных дел</span>
-                </label>
-                <div class="task__actions">
-                  <button class="icon-button" type="button" aria-label="Редактировать задачу о прогулке и отдыхе"><svg class="icon" aria-hidden="true"><use href="#icon-edit"/></svg></button>
-                  <button class="icon-button icon-button--danger" type="button" aria-label="Удалить задачу о прогулке и отдыхе"><svg class="icon" aria-hidden="true"><use href="#icon-trash"/></svg></button>
-                </div>
-              </li>
-            </ul>
+            <ul class="task-list" hidden></ul>
 
-            <!-- Для просмотра пустого состояния уберите hidden и скройте .task-list.
-                 При подключении JavaScript статистику также нужно обновлять из данных. -->
-            <div class="empty-state" hidden>
+            <template id="task-template">
+              <li class="task">
+                <label class="task__label">
+                  <input class="task__checkbox" type="checkbox">
+                  <span class="task__checkmark" aria-hidden="true"><svg class="icon"><use href="#icon-check"/></svg></span>
+                  <span class="task__text"></span>
+                </label>
+                <div class="task__actions">
+                  <button class="icon-button" type="button" disabled aria-label="Редактировать задачу" title="Редактирование будет доступно на следующем этапе"><svg class="icon" aria-hidden="true"><use href="#icon-edit"/></svg></button>
+                  <button class="icon-button icon-button--danger" type="button" data-action="delete" aria-label="Удалить задачу"><svg class="icon" aria-hidden="true"><use href="#icon-trash"/></svg></button>
+                </div>
+              </li>
+            </template>
+
+            <div class="empty-state">
               <span class="empty-state__icon"><svg class="icon" aria-hidden="true"><use href="#icon-list"/></svg></span>
               <h3>Здесь начнётся твой план</h3>
               <p>Добавь первую задачу — и стань на шаг ближе к цели.</p>
             </div>
 
             <footer class="task-board__footer">
-              <p>Осталось <strong>3 задачи</strong></p>
-              <button class="button button--clear" type="button"><svg class="icon" aria-hidden="true"><use href="#icon-trash"/></svg><span>Очистить выполненные</span></button>
+              <p id="remaining-count" role="status" aria-live="polite" aria-atomic="true">Осталось: <strong>0 задач</strong></p>
+              <button class="button button--clear" type="button" disabled title="Очистка выполненных будет доступна на следующем этапе"><svg class="icon" aria-hidden="true"><use href="#icon-trash"/></svg><span>Очистить выполненные</span></button>
             </footer>
           </div>
         </section>

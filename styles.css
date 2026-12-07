@@ -73,7 +73,7 @@ h1 { font-size: clamp(32px, 5vw, 40px); line-height: 1.2; letter-spacing: -1.3px
 .progress-card__heading, .progress-card__footer { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
 .progress-card h2 { font-size: 15px; font-weight: 650; }
 .progress-card__percent { color: var(--color-success-text); font-size: 28px; font-weight: 750; line-height: 1.2; letter-spacing: -1px; }
-.progress-card__percent > span { font-size: 19px; margin-left: 2px; }
+.progress-card__percent > span:last-child { font-size: 19px; margin-left: 2px; }
 .progress-bar { display: block; appearance: none; width: 100%; height: 8px; margin-block: var(--space-4); overflow: hidden; border: 0; border-radius: var(--radius-pill); background: var(--color-background); color: var(--color-success); accent-color: var(--color-success); }
 .progress-bar::-webkit-progress-bar { background: var(--color-background); border-radius: var(--radius-pill); }
 .progress-bar::-webkit-progress-value { background: var(--color-success); border-radius: var(--radius-pill); }
@@ -128,6 +128,15 @@ h1 { font-size: clamp(32px, 5vw, 40px); line-height: 1.2; letter-spacing: -1.3px
 .empty-state p { color: var(--color-muted); font-size: 14px; }
 .page-footer { display: flex; flex-direction: column; align-items: center; gap: var(--space-4); margin-top: var(--space-10); text-align: center; color: var(--color-muted); font-size: 12px; }
 .page-footer__line { width: 32px; height: 3px; background: var(--color-primary); border-radius: var(--radius-pill); opacity: .35; }
+
+/* Будущие функции остаются видимыми, но не реагируют на мышь и клавиатуру. */
+button:disabled {
+  cursor: not-allowed;
+  opacity: .55;
+  pointer-events: none;
+  box-shadow: none;
+  transform: none;
+}
 
 @media (max-width: 540px) {
   .app { width: calc(100% - 32px); padding-top: var(--space-6); }
