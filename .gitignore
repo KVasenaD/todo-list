@@ -1,0 +1,18 @@
+# IDE
+.idea/
+
+# macOS
+.DS_Store
+
+# Dependencies
+node_modules/
+
+# Playwright
+test-results/
+playwright-report/
+playwright/.cache/
+
+# Environment variables
+.env
+.env.*
+!.env.example
