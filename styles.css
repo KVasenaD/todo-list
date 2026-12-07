@@ -113,6 +113,10 @@ h1 { font-size: clamp(32px, 5vw, 40px); line-height: 1.2; letter-spacing: -1.3px
 .task__checkbox:checked + .task__checkmark .icon { visibility: visible; }
 .task__checkbox:checked ~ .task__text { color: var(--color-success-text); text-decoration: line-through; text-decoration-thickness: 1px; }
 .task__actions { display: flex; flex-shrink: 0; gap: var(--space-1); }
+.task__edit-form { display: flex; align-items: center; flex: 1; min-width: 0; gap: var(--space-2); }
+.task__edit-input { padding: var(--space-2) var(--space-3); font-size: 16px; }
+.task__edit-actions { display: flex; flex-shrink: 0; gap: var(--space-1); }
+.task__edit-input[aria-invalid="true"] { border-color: var(--color-danger); }
 .icon-button { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: var(--radius-small); background: transparent; color: var(--color-muted); }
 .icon-button .icon { width: 17px; height: 17px; }
 .icon-button:hover { background: var(--color-primary-soft); color: var(--color-primary); }
@@ -130,7 +134,7 @@ h1 { font-size: clamp(32px, 5vw, 40px); line-height: 1.2; letter-spacing: -1.3px
 .page-footer { display: flex; flex-direction: column; align-items: center; gap: var(--space-4); margin-top: var(--space-10); text-align: center; color: var(--color-muted); font-size: 12px; }
 .page-footer__line { width: 32px; height: 3px; background: var(--color-primary); border-radius: var(--radius-pill); opacity: .35; }
 
-/* Будущие функции остаются видимыми, но не реагируют на мышь и клавиатуру. */
+/* Неактивная очистка при отсутствии выполненных задач. */
 button:disabled {
   cursor: not-allowed;
   opacity: .55;
@@ -157,6 +161,9 @@ button:disabled {
   .task { padding: var(--space-2); gap: var(--space-1); }
   .task__label { gap: var(--space-2); }
   .task__actions { flex-direction: column; gap: 0; }
+  .task__edit-form { flex-wrap: wrap; }
+  .task__edit-input { flex-basis: 100%; }
+  .task__edit-actions { margin-left: auto; }
   .task-board__footer { flex-direction: column; gap: var(--space-1); padding: var(--space-4) var(--space-3) var(--space-2); }
   .page-footer { margin-top: var(--space-8); }
 }
