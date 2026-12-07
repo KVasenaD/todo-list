@@ -8,6 +8,7 @@
     <meta name="description" content="My Tasks — список задач, который помогает организовать свой день шаг за шагом.">
     <title>Мои задачи — My Tasks</title>
     <link rel="stylesheet" href="./styles.css">
+    <script src="./storage.js" defer></script>
     <script src="./app.js" defer></script>
   </head>
   <body>
@@ -42,6 +43,8 @@
           <h1>Мои задачи</h1>
           <p class="page-heading__subtitle">Организуй свой день, шаг за шагом</p>
         </header>
+
+        <p id="storage-notice" class="storage-notice card" role="status" aria-live="polite" aria-atomic="true" hidden></p>
 
         <section class="progress-card card" aria-labelledby="progress-title">
           <div class="progress-card__heading">

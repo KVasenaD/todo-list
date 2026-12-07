@@ -1,7 +1,8 @@
 "use strict";
 
-// На этом этапе данные живут только в памяти и сбрасываются при перезагрузке.
-let tasks = [];
+// Массив в памяти остаётся источником данных даже при недоступном хранилище.
+const initialState = taskStorage.loadTasks();
+let tasks = initialState.tasks;
 let nextTaskId = 1;
 
 const form = document.querySelector(".task-form");
@@ -16,13 +17,21 @@ const progressPercent = document.querySelector("#progress-percent");
 const progressBar = document.querySelector(".progress-bar");
 const progressSummary = document.querySelector("#progress-summary");
 const progressMessage = document.querySelector("#progress-message");
+const storageNotice = document.querySelector("#storage-notice");
+
+function createTaskId() {
+  let id;
+  do {
+    id = `task-${nextTaskId++}`;
+  } while (tasks.some((task) => task.id === id));
+  return id;
+}
 
 function addTask(title) {
   const trimmedTitle = title.trim();
   if (!trimmedTitle) return false;
 
-  // Счётчик не переиспользует ID удалённых задач в пределах сеанса.
-  tasks.push({ id: `task-${nextTaskId++}`, title: trimmedTitle, completed: false });
+  tasks.push({ id: createTaskId(), title: trimmedTitle, completed: false });
   return true;
 }
 
@@ -112,13 +121,24 @@ function render() {
   renderStatistics();
 }
 
+function showStorageNotice(message) {
+  storageNotice.hidden = !message;
+  storageNotice.textContent = message || "";
+}
+
+function persistAndRender() {
+  const result = taskStorage.saveTasks(tasks);
+  showStorageNotice(result.error);
+  render();
+}
+
 form.addEventListener("submit", (event) => {
   event.preventDefault();
   if (!addTask(taskInput.value)) {
     taskInput.focus();
     return;
   }
-  render();
+  persistAndRender();
   taskInput.value = "";
   taskInput.focus();
 });
@@ -127,7 +147,7 @@ taskList.addEventListener("change", (event) => {
   if (!event.target.matches(".task__checkbox")) return;
   const row = event.target.closest(".task");
   setTaskCompleted(row.dataset.taskId, event.target.checked);
-  render();
+  persistAndRender();
 });
 
 taskList.addEventListener("click", (event) => {
@@ -140,8 +160,9 @@ taskList.addEventListener("click", (event) => {
   const adjacentRow = row.nextElementSibling || row.previousElementSibling;
   const nextFocus = adjacentRow?.querySelector(".task__checkbox") || taskInput;
   deleteTask(row.dataset.taskId);
-  render();
+  persistAndRender();
   if (needsFocus) nextFocus.focus();
 });
 
+showStorageNotice(initialState.error);
 render();

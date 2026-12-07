@@ -69,6 +69,7 @@ button:active { transform: translateY(1px); }
 h1 { font-size: clamp(32px, 5vw, 40px); line-height: 1.2; letter-spacing: -1.3px; font-weight: 750; }
 .page-heading__subtitle { color: var(--color-muted); margin-top: var(--space-3); font-size: 16px; }
 .card { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-large); box-shadow: var(--shadow-card); }
+.storage-notice { margin-bottom: var(--space-6); padding: var(--space-4) var(--space-5); font-size: 14px; overflow-wrap: anywhere; }
 .progress-card { padding: var(--space-6); }
 .progress-card__heading, .progress-card__footer { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
 .progress-card h2 { font-size: 15px; font-weight: 650; }
