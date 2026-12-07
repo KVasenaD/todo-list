@@ -1,0 +1,19 @@
+{
+  "name": "my-tasks",
+  "version": "1.0.0",
+  "private": true,
+  "description": "My Tasks — список задач на HTML, CSS и Vanilla JavaScript",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node ./node_modules/http-server/bin/http-server . -a 127.0.0.1 -p 4173 -c-1 --silent",
+    "test": "node ./node_modules/@playwright/test/cli.js test",
+    "test:ui": "node ./node_modules/@playwright/test/cli.js test --ui",
+    "test:report": "node ./node_modules/@playwright/test/cli.js show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2",
+    "http-server": "14.1.1"
+  }
+}
